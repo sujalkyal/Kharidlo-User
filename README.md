@@ -1,36 +1,107 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Kharidlo User – E-Commerce Web App
+
+Kharidlo User is a full-featured e-commerce platform built with Next.js, Prisma, and PostgreSQL. It provides a modern shopping experience with authentication, product catalog, cart, checkout, wishlist, and user account management.
+
+## Features
+
+- User authentication (Google OAuth, custom login/signup)
+- Product catalog with categories and search
+- Product details, reviews, and ratings
+- Cart and checkout flow
+- Wishlist management
+- Order history and account dashboard
+- Responsive UI with TailwindCSS and DaisyUI
+- PDF export for orders (jsPDF)
+- Toast notifications (react-toastify)
+
+## Tech Stack
+
+- **Frontend**: Next.js (App Router), React 19
+- **Backend**: Next.js API routes, Prisma ORM
+- **Database**: PostgreSQL
+- **Authentication**: next-auth
+- **Styling/UI**: TailwindCSS, DaisyUI
+- **Other**: Recharts, jsPDF, react-toastify
+
+## Live Demo
+
+Access the live app here: [https://ecomm-user-app.vercel.app/](https://ecomm-user-app.vercel.app/)
 
 ## Getting Started
 
-First, run the development server:
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/sujalkyal/Kharidlo-User.git
+cd Kharidlo-User
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+# or
+yarn install
+```
+
+### 3. Configure environment variables
+
+Create a `.env` file in the project root (you can copy from `.env.example`) and provide the following values:
+
+```env
+GOOGLE_CLIENT_ID=your-google-client-id            # Google OAuth client ID
+GOOGLE_CLIENT_SECRET=your-google-client-secret    # Google OAuth client secret
+NEXT_PUBLIC_BACKEND_URL=http://localhost:3000     # Backend API base URL (use your deployed URL in production)
+NEXTAUTH_SECRET=your-nextauth-secret              # NextAuth secret (generate a secure random string)
+NEXTAUTH_URL=http://localhost:3000                # Auth callback URL (use your deployed URL in production)
+DATABASE_URL=your-database-url                    # PostgreSQL connection string
+# Example: postgresql://user:password@host:port/database?sslmode=require
+```
+
+> **Note:**
+> - For production, set `NEXT_PUBLIC_BACKEND_URL` and `NEXTAUTH_URL` to your deployed domain, e.g. `https://ecomm-user-app.vercel.app/`.
+> - Keep your secrets safe and never commit `.env` files to version control.
+
+### 4. Set up the database
+
+Run Prisma migrations and generate client:
+
+```bash
+npx prisma migrate dev --schema=./db/prisma/schema.prisma
+npx prisma generate --schema=./db/prisma/schema.prisma
+```
+
+### 5. Start the development server
 
 ```bash
 npm run dev
 # or
 yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `dev`: Start development server
+- `build`: Build for production (includes Prisma client generation)
+- `start`: Start production server
+- `lint`: Run linter
 
-## Learn More
+## Folder Structure
 
-To learn more about Next.js, take a look at the following resources:
+- `app/` – Next.js app router pages and API routes
+  - `api/` – RESTful endpoints (auth, product, user, cart, etc.)
+  - `dashboard/`, `account/`, `cart/`, `wishlist/`, etc. – UI pages
+- `components/` – Reusable React components
+- `db/` – Prisma schema and migrations
+- `public/` – Static assets
+- `lib/` – Utility libraries (e.g., auth helpers)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deployment
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+You can deploy on [Vercel](https://vercel.com/) or any platform supporting Next.js and PostgreSQL. See [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying).
 
-## Deploy on Vercel
+## License
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+MIT
